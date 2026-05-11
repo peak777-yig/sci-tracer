@@ -60,7 +60,7 @@ DISCORD_GUILD_ID=your_discord_guild_id_here
 
 # --- Kernel (LLM & Data) ---
 OPENROUTER_API_KEY=your_openrouter_api_key_here
-SEMANTIC_SCHOLAR_API_KEY=your_semantic_scholar_api_key_here
+# OpenAlex API - Free, no API key required
 VERBOSE_REASONING=false
 EOF
 chown ubuntu:ubuntu /home/ubuntu/sci-trace/.env

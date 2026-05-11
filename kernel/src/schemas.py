@@ -2,15 +2,17 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 
 class Paper(BaseModel):
-    """Represents a single scientific paper from Semantic Scholar."""
+    """Represents a single scientific paper from OpenAlex."""
     model_config = ConfigDict(populate_by_name=True)
     
-    paper_id: Optional[str] = Field(None, alias="paperId")
+    paper_id: Optional[str] = Field(None, alias="paper_id")
     title: Optional[str] = "Unknown Title"
     year: Optional[int] = None
-    citation_count: int = Field(0, alias="citationCount")
+    citation_count: int = Field(0, alias="citation_count")
     abstract: Optional[str] = None
     url: Optional[str] = None
+    authors: List[str] = Field(default_factory=list)
+    venue: Optional[str] = None
 
 class LineageStep(BaseModel):
     """A single hop in the backward lineage graph."""
@@ -21,7 +23,7 @@ class LineageStep(BaseModel):
 
 class CitationDecision(BaseModel):
     """The structured decision returned by the LLM."""
-    selected_paper_id: Optional[str] = Field(None, description="The Semantic Scholar ID of the chosen ancestor.")
+    selected_paper_id: Optional[str] = Field(None, description="The OpenAlex ID of the chosen ancestor.")
     reasoning_trace: str = Field(..., description="A detailed explanation of why this paper is the methodological root.")
     is_foundational: bool = Field(False, description="True if this paper is a seminal work (e.g., >10k citations) and we should stop.")
     confidence: float
